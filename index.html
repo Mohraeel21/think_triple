@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوة لالتقاء عاجل</title>
+<meta name="claude:search" content="دعوة مرحة لالتقاء عاجل بزرارين Yes و No. اختيار Yes يطلق مطر ذرة ويعلن الفوز بعزومة على ذرة.">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#1f5c3a;--card:#fffdf2;--ink:#173524;--corn:#ffc61a;--no:#c8361d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f2a1c;--card:#1c3d2b;--ink:#fff6d5;--no:#ff8a70}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,Tahoma,sans-serif;display:grid;place-items:center;padding:20px;overflow-x:hidden}
+main{background:var(--card);width:min(100%,440px);padding:36px 24px;text-align:center;border:6px dashed var(--corn);border-radius:24px}
+h1{font-family:Lalezar,Cairo,sans-serif;font-size:2.6rem;font-weight:400;margin:0 0 8px;line-height:1.4}
+p{font-size:1.2rem;margin:8px 0}
+.btns{display:flex;gap:14px;justify-content:center;margin-top:24px;direction:ltr}
+button{font:700 1.3rem Cairo,sans-serif;padding:10px 36px;border-radius:999px;border:3px solid var(--ink);cursor:pointer;background:transparent;color:var(--ink)}
+#yes{background:var(--corn);color:#173524;border-color:var(--corn)}
+button:focus-visible{outline:4px solid var(--no);outline-offset:3px}
+#msg{color:var(--no);font-weight:700;min-height:5em;margin-top:16px}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.corn{position:fixed;pointer-events:none;z-index:5;left:0;top:0}
+</style>
+</head>
+<body>
+<main id="card">
+  <h1 id="title">🚨 دعوة لالتقاء عاجل 🚨</h1>
+  <p id="text">مطلوب حضورك فوراً. موافق؟</p>
+  <div class="btns" id="btns">
+    <button id="yes">Yes</button>
+    <button id="no">No</button>
+  </div>
+  <div id="msg" role="status"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+
+$('no').onclick = () => {
+  $('msg').innerHTML = '<p dir="ltr">This choice isn’t right ❌</p><p>فكر تاني يا محمد 🤨</p>';
+  const c = $('card');
+  c.classList.remove('shake');
+  void c.offsetWidth;
+  c.classList.add('shake');
+};
+
+$('yes').onclick = () => {
+  $('title').textContent = 'مبروك! 🎉';
+  $('text').textContent = 'كسبت عزومة على ذرة 🌽';
+  $('btns').remove();
+  $('msg').remove();
+  rain();
+};
+
+// الذرة بتيجي من الأربع جهات
+function rain() {
+  const W = innerWidth, H = innerHeight;
+  const r = n => Math.random() * n;
+  for (let i = 0; i < 120; i++) {
+    const s = document.createElement('span');
+    s.className = 'corn';
+    s.textContent = '🌽';
+    s.style.fontSize = 24 + r(36) + 'px';
+    document.body.appendChild(s);
+    const from = [[r(W), -80], [r(W), H + 80], [-80, r(H)], [W + 80, r(H)]][i % 4];
+    const to = [r(W - 40), r(H - 40)];
+    s.animate([
+      { transform: `translate(${from[0]}px,${from[1]}px) rotate(0deg)` },
+      { transform: `translate(${to[0]}px,${to[1]}px) rotate(${r(720) - 360}deg)`, offset: .7 },
+      { transform: `translate(${to[0]}px,${H + 80}px) rotate(${r(720)}deg)` }
+    ], { duration: 2500 + r(2000), delay: r(1500), fill: 'both', iterations: Infinity });
+  }
+}
+</script>
+</body>
+</html>
